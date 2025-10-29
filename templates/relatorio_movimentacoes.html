@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório de Movimentações - Restaurante</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .report-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filtros {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filtro-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .filtro-group {
+            flex: 1;
+        }
+
+        .filtro-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #495057;
+            font-size: 14px;
+        }
+
+        .report-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: #495057;
+            font-weight: bold;
+        }
+
+        .movement-type {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .entrada {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .saida {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .ajuste {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-export {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-backup {
+            background-color: #17a2b8;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        .sumario-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sumario-card {
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .sumario-card h4 {
+            margin: 0 0 10px 0;
+            color: #495057;
+        }
+
+        .sumario-card p {
+            margin: 0;
+            font-size: 20px;
+            font-weight: bold;
+            color: #0066cc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="report-header">
+            <h2>RELATÓRIO DE MOVIMENTAÇÕES</h2>
+            <div class="report-actions">
+                <button class="btn btn-export">Exportar Relatório</button>
+                <button class="btn btn-backup">Realizar Backup</button>
+            </div>
+        </div>
+
+        <!-- Resumo -->
+        <div class="sumario-cards">
+            <div class="sumario-card">
+                <h4>Total de Movimentações</h4>
+                <p>157</p>
+            </div>
+            <div class="sumario-card">
+                <h4>Entradas do Mês</h4>
+                <p>45</p>
+            </div>
+            <div class="sumario-card">
+                <h4>Saídas do Mês</h4>
+                <p>89</p>
+            </div>
+            <div class="sumario-card">
+                <h4>Ajustes</h4>
+                <p>23</p>
+            </div>
+        </div>
+
+        <!-- Filtros -->
+        <div class="filtros">
+            <div class="filtro-row">
+                <div class="filtro-group">
+                    <label>Data Inicial</label>
+                    <input type="date">
+                </div>
+                <div class="filtro-group">
+                    <label>Data Final</label>
+                    <input type="date">
+                </div>
+                <div class="filtro-group">
+                    <label>Tipo de Movimentação</label>
+                    <select>
+                        <option value="">Todos</option>
+                        <option value="entrada">Entrada</option>
+                        <option value="saida">Saída</option>
+                        <option value="ajuste">Ajuste</option>
+                    </select>
+                </div>
+            </div>
+            <div class="filtro-row">
+                <div class="filtro-group">
+                    <label>Insumo</label>
+                    <input type="text" placeholder="Nome ou código do insumo">
+                </div>
+                <div class="filtro-group">
+                    <label>Categoria</label>
+                    <select>
+                        <option value="">Todas</option>
+                        <option value="carnes">Carnes</option>
+                        <option value="hortifruti">Hortifruti</option>
+                        <option value="bebidas">Bebidas</option>
+                        <option value="secos">Secos</option>
+                    </select>
+                </div>
+                <div class="filtro-group">
+                    <label>Responsável</label>
+                    <input type="text" placeholder="Nome do responsável">
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabela de Movimentações -->
+        <div class="report-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Data/Hora</th>
+                        <th>Tipo</th>
+                        <th>Insumo</th>
+                        <th>Quantidade</th>
+                        <th>Un.</th>
+                        <th>Motivo</th>
+                        <th>Responsável</th>
+                        <th>Observações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>29/10/2025 14:30</td>
+                        <td><span class="movement-type entrada">Entrada</span></td>
+                        <td>Filé Mignon</td>
+                        <td>10.0</td>
+                        <td>kg</td>
+                        <td>Recebimento Fornecedor</td>
+                        <td>João Silva</td>
+                        <td>Lote: 2025103001</td>
+                    </tr>
+                    <tr>
+                        <td>29/10/2025 15:15</td>
+                        <td><span class="movement-type saida">Saída</span></td>
+                        <td>Tomate</td>
+                        <td>2.5</td>
+                        <td>kg</td>
+                        <td>Produção</td>
+                        <td>Maria Santos</td>
+                        <td>Preparação Almoço</td>
+                    </tr>
+                    <tr>
+                        <td>29/10/2025 16:00</td>
+                        <td><span class="movement-type ajuste">Ajuste</span></td>
+                        <td>Arroz Branco</td>
+                        <td>-1.0</td>
+                        <td>kg</td>
+                        <td>Perda</td>
+                        <td>Pedro Costa</td>
+                        <td>Embalagem danificada</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

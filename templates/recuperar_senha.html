@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Senha</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>RECUPERAR SENHA</h2>
+        <form class="forms" action="" method="post">
+            <p class="form-info">Digite seu email para receber as instruções de recuperação de senha.</p>
+            
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+            
+            <button type="submit" id="recuperar">Enviar Instruções</button>
+            
+            <div class="login-link">
+                <a href="login.html">Voltar ao login</a>
+            </div>
+        </form>
+    </div>
+
+    <style>
+        .container {
+            margin-top: 100px;
+            max-width: 400px;
+        }
+
+        .form-info {
+            color: rgb(0, 0, 89);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .login-link a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</body>
+</html>

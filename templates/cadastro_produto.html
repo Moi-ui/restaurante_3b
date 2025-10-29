@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Usuário</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .formulariorow {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .formulariogroup {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        input, select, textarea {
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #4a90e2;
+            box-shadow: 0 0 5px rgba(74, 144, 226, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        button {
+            border-radius: 20px;
+            width: 120px;
+            padding: 10px;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #357abd;
+        }
+
+        button[type="reset"] {
+            background-color: #e74c3c;
+        }
+
+        button[type="reset"]:hover {
+            background-color: #c0392b;
+        }
+
+        ::placeholder {
+            color: #999;
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .forms {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>CADASTRO DE INSUMO</h2>
+        <form class="forms" action="" method="post">
+            <label for="nome">Nome do Insumo</label>
+            <input type="text" id="nome" name="nome" required placeholder="Ex: Arroz, Carne, Azeite">
+            
+            <label for="descricao">Especificações</label>
+            <textarea id="descricao" name="descricao" rows="3" required placeholder="Ex: Arroz Branco Tipo 1, Picanha Bovina, Azeite Extra Virgem"></textarea>
+            
+            <div class="formulariorow">
+                <div class="formulariogroup">
+                    <label for="quantidade">Quantidade</label>
+                    <input type="number" id="quantidade" name="quantidade" step="0.01" min="0" required>
+                </div>
+                <div class="formulariogroup">
+                    <label for="unidade">Unidade</label>
+                    <select id="unidade" name="unidade" required>
+                        <option value="">Selecione</option>
+                        <option value="kg">Quilograma (kg)</option>
+                        <option value="g">Grama (g)</option>
+                        <option value="l">Litro (L)</option>
+                        <option value="ml">Mililitro (ml)</option>
+                        <option value="un">Unidade (un)</option>
+                        <option value="cx">Caixa (cx)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="formulariorow">
+                <div class="formulariogroup">
+                    <label for="estoque_minimo">Estoque Mínimo</label>
+                    <input type="number" id="estoque_minimo" name="estoque_minimo" step="0.01" min="0" required>
+                </div>
+                <div class="formulariogroup">
+                    <label for="estoque_maximo">Estoque Máximo</label>
+                    <input type="number" id="estoque_maximo" name="estoque_maximo" step="0.01" min="0" required>
+                </div>
+            </div>
+            
+            <label for="categoria">Categoria</label>
+            <select id="categoria" name="categoria" required>
+                <option value="">Selecione uma categoria</option>
+                <option value="carnes">Carnes</option>
+                <option value="aves">Aves</option>
+                <option value="peixes">Peixes e Frutos do Mar</option>
+                <option value="hortifruti">Hortifruti</option>
+                <option value="graos">Grãos e Cereais</option>
+                <option value="laticinios">Laticínios</option>
+                <option value="bebidas">Bebidas</option>
+                <option value="condimentos">Condimentos e Temperos</option>
+                <option value="secos">Produtos Secos</option>
+                <option value="congelados">Congelados</option>
+            </select>
+
+            <label for="local_armazenamento">Local de Armazenamento</label>
+            <select id="local_armazenamento" name="local_armazenamento" required>
+                <option value="">Selecione o local</option>
+                <option value="refrigerador">Refrigerador</option>
+                <option value="freezer">Freezer</option>
+                <option value="dispensa">Dispensa</option>
+                <option value="adega">Adega</option>
+            </select>
+
+            <label for="temperatura">Temperatura de Armazenamento (°C)</label>
+            <input type="number" id="temperatura" name="temperatura" step="0.1" placeholder="Ex: 4.0, -18.0">
+            
+            <div class="formulariorow">
+                <div class="formulariogroup">
+                    <label for="data_validade">Data de Validade</label>
+                    <input type="date" id="data_validade" name="data_validade" required>
+                </div>
+                <div class="formulariogroup">
+                    <label for="prazo_minimo">Prazo Mínimo (dias)</label>
+                    <input type="number" id="prazo_minimo" name="prazo_minimo" min="1" required>
+                </div>
+            </div>
+
+            <label for="fornecedor">Fornecedor</label>
+            <input type="text" id="fornecedor" name="fornecedor" required>
+            
+            <label for="lote">Número do Lote</label>
+            <input type="text" id="lote" name="lote" required>
+            
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" name="observacoes" rows="2" placeholder="Ex: Necessita refrigeração constante, Produto frágil"></textarea>
+            
+            <div class="button-group">
+                <button type="submit" id="cadastrar">Cadastrar</button>
+                <button type="reset" id="limpar">Limpar</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
